@@ -24,8 +24,9 @@ least 1,000 kWh.
 \* Includes a $5 monthly credit that requires autopay and paperless billing.
 
 - **The usage is an example**, not a real household: 300 kWh in each of 12 months.
-- **Claude read the prices from the PDFs. No person has reviewed them yet.** Only plans whose recomputed prices
-  match the label within 0.05¢ are included.
+- **Claude read the prices from the PDFs. A person has checked 24 of the 50 labels**, which cover 12 of the 29 plans
+  ranked here. The two cheapest and the three most expensive plans in the table are not among them.
+- Only plans whose recomputed prices match the label within 0.05¢ are included.
 - This is a sample of 50 labels collected on 2026-12-26 for the CenterPoint area, not the whole market. Of these,
   29 are in the table's ranking, 13 are contracts under 12 months and are ranked apart, and 8 did not pass the price check.
 - Three of the excluded plans have the same $125 credit. They differ from the label by 0.061¢, just over the limit, and would cost about $870 a year.
@@ -39,8 +40,8 @@ Working: collection, a rule-based extractor, price verification, a DuckDB wareho
 and a yearly cost ranking.
 Written but not yet run on real labels: the Claude API extractor. Fifty labels were read by Claude in an
 interactive Claude Code session instead (`--method claude_code`). That is not an automated result.
-Not yet reported: field accuracy. The answers for 24 labels were filled in by Claude from the PDFs, and human
-review of them is still pending.
+Measured on 24 labels: field accuracy. Claude filled in the answers and a person checked them against the PDFs.
+The other 26 labels have not been checked by a person.
 Planned: Streamlit app, daily runs.
 
 ## Usage
@@ -70,17 +71,26 @@ or a missing price marks the plan `needs_review`.
 
 ## Accuracy
 
-The answers in `evaluation/truth.csv` were filled in by Claude from the PDFs. **No person has reviewed them
-yet**, so no accuracy figures are given here. They will be added once all 24 sample labels are reviewed.
-Claude also produced the `claude_code` extractions, so the two can share mistakes and that method's score
-may be too high until the review is done.
+| Method | All fields | Fields the label states | Missed | Wrong |
+|---|---:|---:|---:|---:|
+| Rules | 88% (294/336) | 80% (169/210) | 41 | 1 |
+| Claude, in a Claude Code session | 100% (336/336) | 100% (210/210) | 0 | 0 |
+
+"All fields" also counts a field left empty when the label does not state it, so the second column is the
+stricter one.
+
+- **The Claude score may be higher than its real accuracy.** Claude filled in the answers in `evaluation/truth.csv`
+  first, and a person then compared all 24 labels with the PDFs and changed nothing. The answers were not typed
+  independently, so a mistake Claude made both times could have been overlooked.
+- **The sample is small: 24 of the 50 collected labels**, with 14 fields each. The other 26 have not been checked.
+- Autopay credits and sign-up fees are not scored.
 
 `efl.label` shows each PDF next to its answers and never displays extracted values. A person ticks
 "Human reviewed" after comparing a row with the PDF, which fills the `human_reviewed` column.
 `efl.evaluate` reports accuracy per field, the share found when the label states a value, and how many
 were missed or wrong.
 
-Fifty labels from 25 companies were collected. Accuracy will be reported on **24 of them**, one random label
+Fifty labels from 25 companies were collected. Accuracy is measured on **24 of them**, one random label
 per company, drawn with a fixed seed before any new label was extracted (`evaluation/sample.json`).
 
 - The first ten labels were seen while the rules were being written. They are not in the sample and are
