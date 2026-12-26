@@ -133,10 +133,12 @@ with st.container(horizontal_alignment="center"), st.container(width=MAX_WIDTH):
     st.header("Limits")
     total, left_out = len(content["plans"]), len(content["plans"]) - len(plans)
     st.markdown(f"""
-- Claude read the prices from the PDFs. A person checked 24 of the {total} labels.
-- A person also checked the energy and delivery charges, credits, average prices and contract length of five more plans, but not their termination fees: Energy Texas No Bull 12, Rhythm Digital Choice 12, Budget Power Prime 12, Gexa Energy Gexa Choice Plus 12 and Chariot Energy GridPlus 12.
+- Claude read the prices from the PDFs. A person then compared all {total} labels with the PDFs and found no wrong values.
+- The termination fees of five plans were not checked: Energy Texas No Bull 12, Rhythm Digital Choice 12, Budget Power Prime 12, Gexa Energy Gexa Choice Plus 12 and Chariot Energy GridPlus 12.
 - The {total} labels are a sample from the CenterPoint area, collected on {content['collected']}, not the whole market.
 - {len(plans)} plans passed the price check and are ranked. The other {left_out} are left out.
+- Payless Power's labels describe a fixed price product and also say "The price may change at the sole discretion of Payless Power."
+- This page does not show conditions such as required autopay, new customers only or online-only sign-up. Check the label before signing up.
 - Taxes are not included.
 - Every plan uses the same delivery rates: \\${content['delivery_fixed_usd']:.2f} a month plus {content['delivery_cents_per_kwh']}¢ per kWh. Autopay credits are included.
 """)

@@ -67,10 +67,10 @@ def test_exported_delivery_rates_match_the_warehouse():
     assert all(CONTENT[key] == rates[key] for key in ("delivery_fixed_usd", "delivery_cents_per_kwh"))
 
 
-def test_reviewed_count_shown_matches_the_answer_file():
+def test_scored_count_in_readme_matches_the_answer_file():
     with open(ROOT / "evaluation" / "truth.csv", encoding="utf-8-sig", newline="") as f:
         reviewed = sum(row["human_reviewed"] == "yes" for row in csv.DictReader(f))
-    assert f"A person checked {reviewed} of the" in (ROOT / "app" / "streamlit_app.py").read_text(encoding="utf-8")
+    assert f"accuracy is measured on {reviewed} of them" in (ROOT / "README.md").read_text(encoding="utf-8")
 
 
 @pytest.mark.parametrize("listed, shown", [
@@ -89,8 +89,8 @@ def test_page_opens_on_the_example(app):
     assert "ranks 27th of 29 by yearly cost." in app.subheader[0].value.replace("\u00a0", " ")
     assert len(app.dataframe[0].value) == 29
     limits = app.markdown[-1].value
-    assert "A person checked 24 of the 50 labels." in limits
-    assert "five more plans, but not their termination fees" in limits
+    assert "A person then compared all 50 labels with the PDFs" in limits
+    assert "The termination fees of five plans were not checked" in limits
 
 
 def test_slider_changes_the_ranking(app):

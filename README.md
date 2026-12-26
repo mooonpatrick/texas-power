@@ -25,13 +25,17 @@ expensive of the 29 compared. Each depends on a $125 bill credit, paid only in m
 \* Includes a $5 monthly credit that requires autopay and paperless billing.
 
 - The usage is an example, 300 kWh in each of 12 months, not a real household.
-- Claude read the prices from the PDFs. A person has checked 24 of the 50 labels, which cover 12 of the 29 plans
-  ranked here. A person also checked the two cheapest and the three most expensive plans in the table: their energy
-  and delivery charges, credits, average prices and contract length, but not their termination fees.
+- Claude read the prices from the PDFs. A person then compared all 50 labels with the PDFs and found no wrong values.
+  For five of them, the two cheapest and the three most expensive plans in the table, the termination fee was not
+  checked.
 - The 50 labels are a sample from the CenterPoint area, collected on 2026-12-26, not the whole market. The table
-  ranks 29 of them. Another 13 are contracts under 12 months, ranked apart. The other 8 are left out because their
-  recomputed prices did not match the label within 0.05¢ or could not be checked.
-- Three of the excluded plans have the same $125 credit. They differ from the label by 0.061¢, just over the limit, and would cost about $870 a year.
+  ranks 29 of them. Another 13 are contracts under 12 months, ranked apart. The other 8 did not pass
+  the price check, for the reasons under [Verification](#verification).
+- Three of the excluded plans have the same $125 credit and would cost about $870 a year.
+- Payless Power's labels describe a fixed price product and also say "The price may change at the sole discretion of
+  Payless Power."
+- The web page does not show conditions such as required autopay, new customers only or online-only sign-up. Check
+  the label before signing up.
 - Every plan uses the same delivery rates ($4.90 a month plus 6.5611¢ per kWh). Taxes are not included.
 
 Reproduce it with `python -m efl.rank --flat-kwh 300 --verified-only` after collecting and extracting the labels.
@@ -43,8 +47,8 @@ and the Streamlit page all work. The Claude API extractor is written but has not
 read the 50 labels in an interactive Claude Code session instead (`--method claude_code`), so those results are not
 automated.
 
-Field accuracy was measured on 24 labels. Claude filled in the answers and a person checked them against the PDFs.
-The other 26 labels are not scored. A person has partly checked five of them, as described above.
+A person has compared all 50 labels with the PDFs, except for the termination fees of five plans. Field accuracy is
+still measured on 24 labels, for the reason under [Accuracy](#accuracy).
 
 Daily runs are planned.
 
@@ -80,6 +84,16 @@ the label and the Power to Choose listing. Like the labels, the check includes a
 required sign-up fee. A difference above 0.05¢, half of the last printed digit,
 or a missing price marks the plan `needs_review`.
 
+Eight of the 50 labels did not pass:
+
+- Amigo Energy Power Perks - 12, Just Energy Smart Choice - 12 and Tara Energy Value Choice - 12 state a $5 monthly
+  delivery charge. That gives a price 0.061¢ above the label at 500 kWh. With $4.90 it would be within 0.05¢.
+- Discount Power Saver 12 and Saver 24 do not state delivery rates. With $4.90 plus 6.5611¢ per kWh their prices
+  would match.
+- Three Constellation plans are 0.054¢ below the label at 2,000 kWh.
+
+The first five have a likely explanation but stay out of the ranking, because the check uses only what the label states.
+
 ## Accuracy
 
 | Method | All fields | Fields the label states | Missed | Wrong |
@@ -102,7 +116,8 @@ were missed or wrong.
 
 The sample is small. Fifty labels from 25 companies were collected, and accuracy is measured on 24 of them, with 14
 fields each. They are one random label per company, drawn with a fixed seed before any new label was extracted
-(`evaluation/sample.json`). The other 26 are not scored.
+(`evaluation/sample.json`). The score stays at these 24 because the sample was fixed in advance. The later check of the
+other 26 labels compared Claude's values with the PDFs and did not add scored answers.
 
 - The first ten labels were seen while the rules were being written. They are not in the sample and are
   scored apart. Nine of the 24 sample labels come from companies among those ten, with similar layouts.
