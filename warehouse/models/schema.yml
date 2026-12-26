@@ -1,0 +1,42 @@
+version: 2
+models:
+  - name: stg_offers
+    columns:
+      - name: plan_id
+        data_tests: [unique, not_null]
+  - name: stg_efl_terms
+    columns:
+      - name: plan_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments: {to: ref('stg_offers'), field: plan_id}
+      - name: verification_status
+        data_tests:
+          - accepted_values:
+              arguments: {values: [ok, needs_review]}
+  - name: stg_monthly_usage
+    columns:
+      - name: usage_month
+        data_tests: [unique, not_null]
+      - name: kwh
+        data_tests: [not_null]
+  - name: dim_plan
+    columns:
+      - name: plan_id
+        data_tests: [unique, not_null]
+  - name: plan_energy_tier
+    columns:
+      - name: cents_per_kwh
+        data_tests: [not_null]
+  - name: plan_usage_credit
+    columns:
+      - name: amount_usd
+        data_tests: [not_null]
+      - name: min_kwh
+        data_tests: [not_null]
+  - name: plan_ranking
+    columns:
+      - name: plan_id
+        data_tests: [unique, not_null]

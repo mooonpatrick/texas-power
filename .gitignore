@@ -33,6 +33,10 @@ data/
 *.duckdb.wal
 *.db
 *.parquet
+warehouse/target/
+warehouse/logs/
+warehouse/.user.yml
+logs/
 
 # python
 .venv/

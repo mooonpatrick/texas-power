@@ -1,0 +1,24 @@
+name: texas_power
+version: "1.0"
+profile: texas_power
+
+flags:
+  send_anonymous_usage_stats: false
+
+vars:
+  extraction_method: claude_code
+  # Share of a credit's kWh threshold that counts as "close to it"
+  near_threshold: 0.05
+  # CenterPoint rates since 2026-10-03, as printed on current labels. Labels issued earlier
+  # show old rates, so every plan is priced with these instead of its own.
+  delivery_fixed_usd: 4.90
+  delivery_cents_per_kwh: 6.5611
+
+models:
+  texas_power:
+    staging:
+      +materialized: view
+      +schema: staging
+    marts:
+      +materialized: table
+      +schema: marts

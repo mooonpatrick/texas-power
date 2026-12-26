@@ -1,0 +1,6 @@
+texas_power:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('TEXAS_POWER_DB') }}"
