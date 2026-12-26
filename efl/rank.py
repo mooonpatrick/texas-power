@@ -43,7 +43,6 @@ def main():
                        help="example usage: the same kWh every month. Reads nothing from private/")
     parser.add_argument("--current-plan", default="private/current_plan.json", help="skipped if missing")
     parser.add_argument("--verified-only", action="store_true", help="leave out plans marked needs_review")
-    parser.add_argument("--db", help="default: data/texas_power.duckdb, or data/flat_usage.duckdb with --flat-kwh")
     parser.add_argument("--method", default="claude_code", help="extraction method to rank")
     args = parser.parse_args()
 
@@ -52,7 +51,7 @@ def main():
     else:
         usage_rows, name = read_usage(args.usage), "texas_power.duckdb"
         current_plan = args.current_plan if Path(args.current_plan).exists() else None
-    db_path = args.db or DATA_DIR / name
+    db_path = DATA_DIR / name
     load(db_path, DATA_DIR, usage_rows, current_plan)
     build(db_path, args.method, verified_only=args.verified_only)
     with duckdb.connect(str(db_path), read_only=True) as con:

@@ -1,0 +1,15 @@
+[theme]
+base = "light"
+primaryColor = "#B84A0B"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#E9F0F2"
+textColor = "#17323D"
+borderColor = "#B9C9CF"
+dataframeHeaderBackgroundColor = "#E9F0F2"
+dataframeHeaderTextColor = "#17323D"
+baseRadius = "small"
+baseFontSize = 17
+font = "Barlow:https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap, sans-serif"
+headingFont = "Barlow Semi Condensed:https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&display=swap, sans-serif"
+headingFontSizes = ["2.75rem", "1.75rem", "1.6rem"]
+headingFontWeights = [700, 600, 500]

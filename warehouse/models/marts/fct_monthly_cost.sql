@@ -1,5 +1,5 @@
 with plan_month as (
-    select p.*, u.usage_month, u.kwh, u.is_estimated
+    select p.*, u.usage_month, u.kwh
     from {{ ref('dim_plan') }} as p
     cross join {{ ref('stg_monthly_usage') }} as u
 ),
@@ -36,7 +36,6 @@ components as (
         pm.plan_id,
         pm.usage_month,
         pm.kwh,
-        pm.is_estimated,
         -- Tiers with a gap or overlap give no price rather than a wrong one
         case when abs(e.covered_kwh - pm.kwh) < 1e-6 then e.energy_usd end as energy_usd,
         coalesce(pm.base_charge_usd, 0) as base_usd,

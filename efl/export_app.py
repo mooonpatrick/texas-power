@@ -1,5 +1,4 @@
 """Write the public plan prices the web app needs to one small file. Reads data/, never private/."""
-import argparse
 import json
 from pathlib import Path
 
@@ -42,13 +41,9 @@ def export(data_dir, method):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--method", default="claude_code", help="extraction method to export")
-    parser.add_argument("--out", type=Path, default=APP_DATA)
-    args = parser.parse_args()
-    content = export(DATA_DIR, args.method)
-    args.out.write_text(json.dumps(content, indent=1) + "\n", encoding="utf-8")
-    print(f"{len(content['plans'])} plans saved to {args.out}")
+    content = export(DATA_DIR, "claude_code")
+    APP_DATA.write_text(json.dumps(content, indent=1) + "\n", encoding="utf-8")
+    print(f"{len(content['plans'])} plans saved to {APP_DATA}")
 
 
 if __name__ == "__main__":

@@ -7,8 +7,6 @@ select
     o.advertised_cents_1000,
     t.term_months,
     t.base_charge_usd,
-    t.delivery_fixed_usd as label_delivery_fixed_usd,
-    t.delivery_cents_per_kwh as label_delivery_cents_per_kwh,
     t.delivery_included_in_energy,
     t.min_usage_fee_usd,
     t.min_usage_fee_below_kwh,

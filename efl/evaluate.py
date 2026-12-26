@@ -1,10 +1,9 @@
 """Score extracted terms against the answers in evaluation/truth.csv, field by field."""
-import argparse
 import json
 from pathlib import Path
 
 from efl.collect import DATA_DIR
-from efl.label import FIELDS, TRUTH, parse_row, read_truth
+from efl.label import FIELDS, parse_row, read_truth
 from efl.sample import DEVELOPMENT_IDS, sample_ids
 from efl.schema import EflTerms
 
@@ -54,21 +53,15 @@ def percent(part, whole):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--truth", type=Path, default=TRUTH)
-    parser.add_argument("--extracted", type=Path, default=DATA_DIR / "extracted")
-    parser.add_argument("--methods", nargs="+", default=["rules", "claude_code"])
-    args = parser.parse_args()
-
-    checked = [row for row in read_truth(args.truth).values() if row["checked"]]
+    checked = [row for row in read_truth().values() if row["checked"]]
     groups = {"Random sample of new labels": sample_ids(),
               "First labels, seen while writing the rules": DEVELOPMENT_IDS}
     for title, ids in groups.items():
         rows = [r for r in checked if r["idKey"] in ids]
         reviewed = sum(bool(r["human_reviewed"]) for r in rows)
         print(f"\n{title}: {len(rows)} of {len(ids)} filled in, {reviewed} human reviewed")
-        for method in args.methods:
-            pairs, missing = load_pairs(rows, args.extracted / method)
+        for method in ("rules", "claude_code"):
+            pairs, missing = load_pairs(rows, DATA_DIR / "extracted" / method)
             print(f"\n  {method}: {len(pairs)} scored" + (f", {missing} not extracted yet" if missing else ""))
             if not pairs:
                 continue

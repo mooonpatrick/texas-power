@@ -6,8 +6,7 @@ with yearly as (
         case when count(f.total_usd) = count(*)
             then sum(f.total_usd) + coalesce(any_value(p.signup_fee_usd), 0) end as annual_cost,
         count(*) filter (where f.credit_usd > 0) as credit_months,
-        count(*) filter (where f.is_near_credit_threshold) as near_credit_threshold_months,
-        count(*) filter (where f.is_estimated) as estimated_months
+        count(*) filter (where f.is_near_credit_threshold) as near_credit_threshold_months
     from {{ ref('fct_monthly_cost') }} as f
     inner join {{ ref('dim_plan') }} as p using (plan_id)
     group by plan_id
@@ -38,8 +37,7 @@ select
     round(y.annual_cost / nullif(y.annual_kwh, 0) * 100, 2) as avg_cents_per_kwh,
     round(c.annual_cost - y.annual_cost, 2) as savings_vs_current_usd,
     y.credit_months,
-    y.near_credit_threshold_months,
-    y.estimated_months
+    y.near_credit_threshold_months
 from yearly as y
 inner join {{ ref('dim_plan') }} as p using (plan_id)
 left join current_plan as c on true

@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 import duckdb
+import pyarrow as pa
 import pytest
 import yaml
 from streamlit.testing.v1 import AppTest
@@ -20,6 +21,11 @@ CONTENT = json.loads(APP_DATA.read_text(encoding="utf-8"))
 @pytest.fixture
 def app():
     return AppTest.from_file(str(ROOT / "app" / "streamlit_app.py"), default_timeout=30).run()
+
+
+def chart_labels(app):
+    tables = [pa.ipc.open_stream(d.data.data).read_all() for d in app.get("vega_lite_chart")[0].proto.datasets]
+    return [label for table in tables if "label" in table.column_names for label in table["label"].to_pylist()]
 
 
 def full_year():
@@ -80,15 +86,17 @@ def test_page_opens_on_the_example(app):
     assert (app.slider[0].value, app.radio[0].value) == (300, "12 months or more")
     plan = next(p for p in CONTENT["plans"] if p["plan_id"] == app.selectbox[0].value)
     assert (plan["company"], plan["product"]) == ("Budget Power", "Prime 12")
-    assert "ranks 27th of 29" in app.subheader[0].value
+    assert "ranks 27th of 29 by yearly cost." in app.subheader[0].value.replace("\u00a0", " ")
     assert len(app.dataframe[0].value) == 29
-    assert "A person checked 24 of the 50 labels." in app.markdown[-1].value
+    limits = app.markdown[-1].value
+    assert "A person checked 24 of the 50 labels." in limits
+    assert "five more plans, but not their termination fees" in limits
 
 
 def test_slider_changes_the_ranking(app):
     app.slider[0].set_value(1000).run()
     assert not app.exception
-    assert "ranks 1st of 29" in app.subheader[0].value
+    assert "ranks 1st of 29" in app.subheader[0].value.replace("\u00a0", " ")
 
 
 def test_short_contracts_are_ranked_apart_and_ties_are_named(app):
@@ -101,10 +109,10 @@ def test_short_contracts_are_ranked_apart_and_ties_are_named(app):
 def test_bill_drop_is_shown_in_numbers(app):
     plan = next(p for p in full_year() if p["advertised_cents_1000"] == 6.1)
     yearly = [annual_cost(plan["terms"], kwh) for kwh in (999, 1000)]
-    below, at, change = [float(m.value.replace("$", "").replace(",", "")) for m in app.metric]
-    assert (below * 12, at * 12) == (pytest.approx(yearly[0], abs=0.07), pytest.approx(yearly[1], abs=0.07))
-    assert change == pytest.approx(at - below, abs=0.011)
-    assert change < -124
+    below, at = yearly[0] / 12, yearly[1] / 12
+    assert below - at > 124
+    assert chart_labels(app) == [
+        "Your usage: 300 kWh", f"999 kWh: ${below:.2f}", f"1,000 kWh: ${at:.2f}\n-${below - at:.2f}"]
 
 
 def test_every_plan_can_be_charted(app):
@@ -112,5 +120,5 @@ def test_every_plan_can_be_charted(app):
         app.selectbox[0].set_value(plan_id).run()
         assert not app.exception
         has_credit = any(p["plan_id"] == plan_id and p["terms"].usage_credits for p in full_year())
-        assert len(app.metric) == (3 if has_credit else 0)
+        assert len(chart_labels(app)) == (3 if has_credit else 1)
         assert ("This plan has no usage credit." in [m.value for m in app.markdown]) != has_credit
