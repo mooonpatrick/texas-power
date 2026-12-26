@@ -1,4 +1,4 @@
-"""Score extracted terms against the hand-checked answers, field by field."""
+"""Score extracted terms against the answers in evaluation/truth.csv, field by field."""
 import argparse
 import json
 from pathlib import Path
@@ -65,7 +65,8 @@ def main():
               "First labels, seen while writing the rules": DEVELOPMENT_IDS}
     for title, ids in groups.items():
         rows = [r for r in checked if r["idKey"] in ids]
-        print(f"\n{title}: {len(rows)} of {len(ids)} checked")
+        reviewed = sum(bool(r["human_reviewed"]) for r in rows)
+        print(f"\n{title}: {len(rows)} of {len(ids)} filled in, {reviewed} human reviewed")
         for method in args.methods:
             pairs, missing = load_pairs(rows, args.extracted / method)
             print(f"\n  {method}: {len(pairs)} scored" + (f", {missing} not extracted yet" if missing else ""))

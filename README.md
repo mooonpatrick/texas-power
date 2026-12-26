@@ -10,7 +10,8 @@ Working: collection, a rule-based extractor, price verification, a DuckDB wareho
 and a yearly cost ranking.
 Written but not yet run on real labels: the Claude API extractor. Fifty labels were read by Claude in an
 interactive Claude Code session instead (`--method claude_code`). That is not an automated result.
-Written but not yet scored: field accuracy, on 24 labels whose answers are typed by hand from the PDFs.
+Not yet reported: field accuracy. The answers for 24 labels were filled in by Claude from the PDFs, and human
+review of them is still pending.
 Planned: Streamlit app, daily runs.
 
 ## Usage
@@ -21,7 +22,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m efl.run --method rules
 .venv/bin/python -m efl.run --method llm    # prints a cost estimate, sends nothing
 .venv/bin/python -m efl.rank                # needs private/monthly_usage.csv
-.venv/bin/python -m efl.label               # table for typing the correct values, saved to data/truth.csv
+.venv/bin/python -m efl.label               # table for reviewing the answers, saved to evaluation/truth.csv
 .venv/bin/python -m efl.evaluate            # field accuracy against those values
 .venv/bin/python -m pytest
 ```
@@ -38,11 +39,17 @@ or a missing price marks the plan `needs_review`.
 
 ## Accuracy
 
-`efl.label` shows each PDF next to empty cells and never displays extracted values, so the answers stay
-independent of the methods being scored. `efl.evaluate` reports accuracy per field, the share found when
-the label states a value, and how many were missed or wrong.
+The answers in `evaluation/truth.csv` were filled in by Claude from the PDFs. **No person has reviewed them
+yet**, so no accuracy figures are given here. They will be added once all 24 sample labels are reviewed.
+Claude also produced the `claude_code` extractions, so the two can share mistakes and that method's score
+may be too high until the review is done.
 
-Fifty labels from 25 companies were collected. Accuracy is measured on **24 of them**, one random label
+`efl.label` shows each PDF next to its answers and never displays extracted values. A person ticks
+"Human reviewed" after comparing a row with the PDF, which fills the `human_reviewed` column.
+`efl.evaluate` reports accuracy per field, the share found when the label states a value, and how many
+were missed or wrong.
+
+Fifty labels from 25 companies were collected. Accuracy will be reported on **24 of them**, one random label
 per company, drawn with a fixed seed before any new label was extracted (`evaluation/sample.json`).
 
 - The first ten labels were seen while the rules were being written. They are not in the sample and are

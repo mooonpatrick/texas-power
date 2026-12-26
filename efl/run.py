@@ -50,7 +50,7 @@ def extract(record, method):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--method", choices=["rules", "llm", "claude_code"], default="rules",
-                        help="claude_code loads terms read by hand in a Claude Code session")
+                        help="claude_code loads terms read by Claude in a Claude Code session")
     parser.add_argument("--accept-cost", action="store_true", help="allow paid API calls")
     args = parser.parse_args()
 

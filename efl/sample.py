@@ -1,4 +1,4 @@
-"""Pick the labels to check by hand: one random new label per company."""
+"""Pick the labels to score: one random new label per company."""
 import json
 import random
 from pathlib import Path

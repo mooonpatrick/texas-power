@@ -1,4 +1,4 @@
-"""Local web table for typing the correct values of each EFL by hand."""
+"""Local web table for filling in and reviewing the correct values of each EFL."""
 import argparse
 import csv
 import html
@@ -7,12 +7,12 @@ import re
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from efl.collect import DATA_DIR, MANIFEST
+from efl.collect import MANIFEST
 from efl.sample import sample_ids
 from efl.schema import EflTerms
 from efl.verify import verify
 
-TRUTH = DATA_DIR / "truth.csv"
+TRUTH = Path(__file__).parent.parent / "evaluation" / "truth.csv"
 FIELDS = {  # column: heading
     "base_charge_usd": "Base charge $/month",
     "energy_tiers": "Energy ¢/kWh",
@@ -72,13 +72,13 @@ def read_truth(path=TRUTH):
     if not Path(path).exists():
         return {}
     with open(path, encoding="utf-8", newline="") as f:
-        return {row["idKey"]: row for row in csv.DictReader(f)}
+        return {row["idKey"]: {"human_reviewed": "", **row} for row in csv.DictReader(f)}
 
 
 def write_truth(rows, path):
     temporary = Path(path).with_suffix(".tmp")
     with open(temporary, "w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, ["idKey", "sha256", "checked", *FIELDS])
+        writer = csv.DictWriter(f, ["idKey", "sha256", "checked", "human_reviewed", *FIELDS], lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows.values())
     temporary.replace(path)
@@ -91,22 +91,25 @@ def load_rows(records, path):
     for r in records:
         row = saved.get(r["idKey"])
         if not row or row["sha256"] != r["sha256"]:
-            row = {"idKey": r["idKey"], "sha256": r["sha256"], "checked": "", **dict.fromkeys(FIELDS, "")}
+            row = {"idKey": r["idKey"], "sha256": r["sha256"], "checked": "", "human_reviewed": "",
+                   **dict.fromkeys(FIELDS, "")}
         rows[r["idKey"]] = row
     return rows
 
 
 def update_row(row, values):
-    """Apply typed values and return a message about anything to look at again."""
+    """Apply typed values and return a message about anything to look at again. Reviewed implies checked."""
     row.update({name: str(values.get(name, "")).strip() for name in FIELDS})
-    row["checked"] = ""
+    row["checked"] = row["human_reviewed"] = ""
     try:
         terms = parse_row(row)
     except ValueError as error:
         return str(error).splitlines()[0]
-    if not values.get("checked"):
+    reviewed = values.get("human_reviewed")
+    if not (values.get("checked") or reviewed):
         return ""
     row["checked"] = "yes"
+    row["human_reviewed"] = "yes" if reviewed else ""
     reasons = verify(terms)["reasons"]
     return "saved" if not reasons else "saved, but look again: " + "; ".join(reasons)
 
@@ -118,37 +121,41 @@ p{margin:6px 10px}#table{flex:1;overflow:auto}iframe{height:55vh;border:0;border
 table{border-collapse:collapse}th,td{border:1px solid #ccc;padding:3px 5px;text-align:left}
 thead th{position:sticky;top:0;background:#eee;z-index:2;min-width:70px}
 tbody th{position:sticky;left:0;background:#fff;min-width:210px;font-weight:400}
-input[type=text]{width:72px}input.wide{width:150px}tr.done>*{background:#e5f5e5}tr.sample>th{font-weight:600}tr.open>th{outline:2px solid #06c}
+input[type=text]{width:72px}input.wide{width:150px}tr.done>*{background:#fff6d6}tr.reviewed>*{background:#e5f5e5}tr.sample>th{font-weight:600}tr.open>th{outline:2px solid #06c}
 .msg{color:#b00;max-width:250px}
 </style>
 <p>Click a plan to open its PDF below. Type only what the label prints. <b>Leave a cell empty if the label does not
-state it or says there is no such fee</b>, and type 0 only if it prints 0. Tick the box when the whole row is checked.
+state it or says there is no such fee</b>, and type 0 only if it prints 0. Tick <b>Filled in</b> when the row is
+complete. Tick <b>Human reviewed</b> only after a person has compared every cell with the PDF. Editing a cell clears both.
 <span id="count"></span><br>
 Tiers: <code>0-1000: 8.5; 1000+: 14</code> &nbsp; Credits: <code>1000+: 125; 1000-1500: 50</code>
 ("exceeds 999 kWh" is <code>1000+</code>). Skip one-time, optional and autopay credits.</p>
-<div id="table"><table><thead><tr><th>Plan</th>HEADINGS<th>Checked</th></tr></thead><tbody>ROWS</tbody></table></div>
+<div id="table"><table><thead><tr><th>Plan</th>HEADINGS<th>Filled in</th><th>Human reviewed</th></tr></thead><tbody>ROWS</tbody></table></div>
 <iframe name="pdf"></iframe>
 <script>
 const count = () => document.getElementById('count').textContent =
   document.querySelectorAll('tr.sample.done').length + ' of ' + document.querySelectorAll('tr.sample').length +
-  ' sample labels checked. Rows below them are optional and not scored with the sample.'
+  ' sample labels filled in, ' + document.querySelectorAll('tr.sample.reviewed').length + ' human reviewed. Rows below them are optional and not scored with the sample.'
 count()
 document.querySelectorAll('tbody tr').forEach(tr => {
   tr.querySelector('a').onclick = () => {
     document.querySelectorAll('tr.open').forEach(x => x.classList.remove('open')); tr.classList.add('open') }
   tr.onchange = async e => {
-    const box = tr.querySelector('[type=checkbox]'), msg = tr.querySelector('.msg')
-    if (e.target !== box) box.checked = false
-    const values = {checked: box.checked}
+    const box = tr.querySelector('[name=checked]'), reviewed = tr.querySelector('[name=human_reviewed]')
+    const msg = tr.querySelector('.msg')
+    if (e.target.type === 'text') box.checked = reviewed.checked = false
+    if (e.target === reviewed && reviewed.checked) box.checked = true
+    if (!box.checked) reviewed.checked = false
+    const values = {checked: box.checked, human_reviewed: reviewed.checked}
     tr.querySelectorAll('[type=text]').forEach(i => values[i.name] = i.value)
     try {
       const r = await fetch('/save/' + tr.id, {method: 'POST', headers: {'Content-Type': 'application/json'},
                                                body: JSON.stringify(values)})
       if (!r.ok) throw 0
       const reply = await r.json()
-      box.checked = reply.checked; msg.textContent = reply.message
-    } catch { box.checked = false; msg.textContent = 'NOT SAVED: is the program still running?' }
-    tr.classList.toggle('done', box.checked); count()
+      box.checked = reply.checked; reviewed.checked = reply.human_reviewed; msg.textContent = reply.message
+    } catch { box.checked = reviewed.checked = false; msg.textContent = 'NOT SAVED: is the program still running?' }
+    tr.classList.toggle('done', box.checked); tr.classList.toggle('reviewed', reviewed.checked); count()
   }
 })
 </script>"""
@@ -162,11 +169,13 @@ def render(records, rows, sample):
             f'<td><input type="text" name="{name}" value="{html.escape(row[name])}"'
             f'{" class=wide" if name in ("energy_tiers", "usage_credits") else ""}></td>' for name in FIELDS)
         in_sample = r["idKey"] in sample
-        classes = " ".join(["sample"] * in_sample + ["done"] * bool(row["checked"]))
+        classes = " ".join(["sample"] * in_sample + ["done"] * bool(row["checked"])
+                           + ["reviewed"] * bool(row["human_reviewed"]))
         body.append(
             f'<tr id="{r["idKey"]}" class="{classes}"><th><a target="pdf" '
             f'href="/pdf/{r["idKey"]}">{html.escape(r["RepCompany"])}</a><br>{html.escape(r["Product"])} ({"check" if in_sample else "optional"})<div class="msg"></div></th>'
-            f'{cells}<td><input type="checkbox"{" checked" if row["checked"] else ""}></td></tr>')
+            f'{cells}<td><input type="checkbox" name="checked"{" checked" if row["checked"] else ""}></td>'
+            f'<td><input type="checkbox" name="human_reviewed"{" checked" if row["human_reviewed"] else ""}></td></tr>')
     headings = "".join(f"<th>{h}</th>" for h in FIELDS.values())
     return PAGE.replace("HEADINGS", headings).replace("ROWS", "\n".join(body))
 
@@ -199,7 +208,8 @@ def make_handler(records, path):
                 return self.send_error(400)
             message = update_row(row, json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
             write_truth(rows, path)
-            self.reply(json.dumps({"checked": bool(row["checked"]), "message": message}).encode(), "application/json")
+            self.reply(json.dumps({"checked": bool(row["checked"]), "human_reviewed": bool(row["human_reviewed"]),
+                                   "message": message}).encode(), "application/json")
 
         def log_message(self, *args):
             pass

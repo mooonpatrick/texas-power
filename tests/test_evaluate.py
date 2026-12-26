@@ -35,7 +35,7 @@ def test_unclear_input_is_rejected(name, text):
 
 
 def test_row_is_checked_only_when_valid():
-    row = {"checked": "", **EMPTY}
+    row = {"checked": "", "human_reviewed": "", **EMPTY}
     assert "not a number" in update_row(row, {"base_charge_usd": "abc", "checked": True})
     assert row["checked"] == ""
     assert update_row(row, {"base_charge_usd": "5"}) == "" and row["checked"] == ""
@@ -43,6 +43,20 @@ def test_row_is_checked_only_when_valid():
                                "stated_avg_cents_500": "16", "stated_avg_cents_1000": "15.5",
                                "stated_avg_cents_2000": "19.9", "checked": True})
     assert row["checked"] == "yes" and "2000 kWh" in message and "500 kWh" not in message
+
+
+def test_human_review_is_separate_and_cleared_by_edits(tmp_path):
+    row = {"idKey": "1", "sha256": "a", "checked": "", "human_reviewed": "", **EMPTY}
+    update_row(row, {"base_charge_usd": "5", "checked": True})
+    assert (row["checked"], row["human_reviewed"]) == ("yes", "")
+    update_row(row, {"base_charge_usd": "5", "human_reviewed": True})
+    assert (row["checked"], row["human_reviewed"]) == ("yes", "yes")
+    write_truth({"1": row}, tmp_path / "truth.csv")
+    assert read_truth(tmp_path / "truth.csv")["1"] == row
+    update_row(row, {"base_charge_usd": "6"})
+    assert (row["checked"], row["human_reviewed"]) == ("", "")
+    update_row(row, {"base_charge_usd": "abc", "human_reviewed": True})
+    assert (row["checked"], row["human_reviewed"]) == ("", "")
 
 
 def test_answers_survive_a_restart_but_not_a_changed_pdf(tmp_path):
@@ -69,7 +83,7 @@ def test_sample_is_one_new_label_per_company_and_repeatable():
 def test_sample_rows_come_first():
     records = [{"idKey": i, "sha256": "a", "RepCompany": name, "Product": "P", "pdf": "x"}
                for i, name in (("1", "A"), ("2", "B"))]
-    page = render(records, {i: {"idKey": i, "checked": "", **EMPTY} for i in ("1", "2")}, sample={"2"})
+    page = render(records, {i: {"idKey": i, "checked": "", "human_reviewed": "", **EMPTY} for i in ("1", "2")}, sample={"2"})
     assert page.index('<tr id="2" class="sample"') < page.index('<tr id="1" class=""')
 
 

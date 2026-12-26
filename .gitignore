@@ -19,6 +19,7 @@ bills/
 *bill*.png
 *bill*.jp*g
 *usage*.json
+!evaluation/truth.csv
 *smartmeter*
 *greenbutton*
 
