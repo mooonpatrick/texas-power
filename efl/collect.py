@@ -4,6 +4,7 @@ import csv
 import hashlib
 import json
 import time
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
@@ -26,7 +27,7 @@ def load_offers(path):
 
 
 def candidates(offers, tdu):
-    """One English fixed-rate offer per company, bill-credit offers first."""
+    """English fixed-rate offers: one per company, then a second each, and so on. Bill credits first."""
     eligible = [
         o for o in offers
         if tdu.lower() in o["TduCompanyName"].lower()
@@ -37,10 +38,13 @@ def candidates(offers, tdu):
         and o["FactsURL"].startswith("http")
     ]
     eligible.sort(key=lambda o: (o["MinUsageFeesCredits"] != "TRUE", o["RepCompany"].lower(), int(o["idKey"])))
-    picked = {}
+    seen = Counter()
+    rounds = []
     for offer in eligible:
-        picked.setdefault(offer["RepCompany"].lower(), offer)
-    return list(picked.values())
+        company = offer["RepCompany"].lower()
+        rounds.append((seen[company], offer))
+        seen[company] += 1
+    return [offer for _, offer in sorted(rounds, key=lambda r: r[0])]
 
 
 def mix(offers, limit):

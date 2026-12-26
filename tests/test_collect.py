@@ -11,10 +11,10 @@ def make_offer(company, **overrides):
             "FactsURL": "https://example.com/a.pdf", **overrides}
 
 
-def test_one_offer_per_company_and_filters():
+def test_companies_take_turns_and_filters():
     offers = [make_offer("A"), make_offer("a", idKey="2"), make_offer("B", Language="Spanish"),
               make_offer("C", RateType="Variable"), make_offer("D", TduCompanyName="ONCOR")]
-    assert [o["idKey"] for o in candidates(offers, "centerpoint")] == ["1"]
+    assert [o["idKey"] for o in candidates(offers + [make_offer("E", idKey="3")], "centerpoint")] == ["1", "3", "2"]
 
 
 def test_mix_keeps_both_kinds():
