@@ -1,0 +1,1626 @@
+{
+ "collected": "2026-12-26",
+ "delivery_fixed_usd": 4.9,
+ "delivery_cents_per_kwh": 6.5611,
+ "plans": [
+  {
+   "plan_id": "24328",
+   "company": "Amigo Energy",
+   "product": "Power Perks - 12",
+   "advertised_cents_1000": 8.9,
+   "status": "needs_review",
+   "terms": {
+    "base_charge_usd": null,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 14.3
+     }
+    ],
+    "delivery_fixed_usd": 5.0,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [
+     {
+      "amount_usd": 125.0,
+      "min_kwh": 1000,
+      "max_kwh": null
+     }
+    ],
+    "min_usage_fee_usd": 4.99,
+    "min_usage_fee_below_kwh": 400.0,
+    "stated_avg_cents_500": 21.8,
+    "stated_avg_cents_1000": 8.9,
+    "stated_avg_cents_2000": 14.9,
+    "term_months": 12,
+    "termination_fee_usd": 175.0,
+    "termination_fee_per_month_usd": null,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "36372",
+   "company": "Budget Power",
+   "product": "Prime 12",
+   "advertised_cents_1000": 6.1,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": 0.0,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 11.58
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [
+     {
+      "amount_usd": 125.0,
+      "min_kwh": 1000,
+      "max_kwh": null
+     }
+    ],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 19.1,
+    "stated_avg_cents_1000": 6.1,
+    "stated_avg_cents_2000": 12.1,
+    "term_months": 12,
+    "termination_fee_usd": 75.0,
+    "termination_fee_per_month_usd": null,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "36117",
+   "company": "Chariot Energy",
+   "product": "GridPlus 12",
+   "advertised_cents_1000": 6.9,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": 0.0,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 12.39
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [
+     {
+      "amount_usd": 125.0,
+      "min_kwh": 1000,
+      "max_kwh": null
+     }
+    ],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 19.9,
+    "stated_avg_cents_1000": 6.9,
+    "stated_avg_cents_2000": 12.9,
+    "term_months": 12,
+    "termination_fee_usd": null,
+    "termination_fee_per_month_usd": 15.0,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "18423",
+   "company": "Constellation NewEnergy Inc",
+   "product": "12 Month A/C Protect Plus for 2 Units",
+   "advertised_cents_1000": 15.0,
+   "status": "needs_review",
+   "terms": {
+    "base_charge_usd": null,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 11.44
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [
+     {
+      "amount_usd": 35.0,
+      "min_kwh": 1000,
+      "max_kwh": null
+     },
+     {
+      "amount_usd": 15.0,
+      "min_kwh": 2000,
+      "max_kwh": null
+     }
+    ],
+    "min_usage_fee_usd": 0.0,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 19.0,
+    "stated_avg_cents_1000": 15.0,
+    "stated_avg_cents_2000": 15.8,
+    "term_months": 12,
+    "termination_fee_usd": 150.0,
+    "termination_fee_per_month_usd": null,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "39912",
+   "company": "Gexa Energy",
+   "product": "Gexa Choice Plus 12",
+   "advertised_cents_1000": 6.3,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": null,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 11.79
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [
+     {
+      "amount_usd": 125.0,
+      "min_kwh": 1000,
+      "max_kwh": null
+     }
+    ],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 19.3,
+    "stated_avg_cents_1000": 6.3,
+    "stated_avg_cents_2000": 12.3,
+    "term_months": 12,
+    "termination_fee_usd": 150.0,
+    "termination_fee_per_month_usd": null,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "24644",
+   "company": "Just Energy",
+   "product": "Smart Choice - 12",
+   "advertised_cents_1000": 8.9,
+   "status": "needs_review",
+   "terms": {
+    "base_charge_usd": null,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 14.3
+     }
+    ],
+    "delivery_fixed_usd": 5.0,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [
+     {
+      "amount_usd": 125.0,
+      "min_kwh": 1000,
+      "max_kwh": null
+     }
+    ],
+    "min_usage_fee_usd": 4.99,
+    "min_usage_fee_below_kwh": 400.0,
+    "stated_avg_cents_500": 21.8,
+    "stated_avg_cents_1000": 8.9,
+    "stated_avg_cents_2000": 14.9,
+    "term_months": 12,
+    "termination_fee_usd": 175.0,
+    "termination_fee_per_month_usd": null,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "24340",
+   "company": "Tara Energy",
+   "product": "Value Choice - 12",
+   "advertised_cents_1000": 8.9,
+   "status": "needs_review",
+   "terms": {
+    "base_charge_usd": null,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 14.3
+     }
+    ],
+    "delivery_fixed_usd": 5.0,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [
+     {
+      "amount_usd": 125.0,
+      "min_kwh": 1000,
+      "max_kwh": null
+     }
+    ],
+    "min_usage_fee_usd": 4.99,
+    "min_usage_fee_below_kwh": 400.0,
+    "stated_avg_cents_500": 21.8,
+    "stated_avg_cents_1000": 8.9,
+    "stated_avg_cents_2000": 14.9,
+    "term_months": 12,
+    "termination_fee_usd": 175.0,
+    "termination_fee_per_month_usd": null,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "35104",
+   "company": "Constellation NewEnergy Inc",
+   "product": "14 Month Usage Bill Credit",
+   "advertised_cents_1000": 11.8,
+   "status": "needs_review",
+   "terms": {
+    "base_charge_usd": null,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 8.24
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [
+     {
+      "amount_usd": 15.0,
+      "min_kwh": 2000,
+      "max_kwh": null
+     },
+     {
+      "amount_usd": 35.0,
+      "min_kwh": 1000,
+      "max_kwh": null
+     }
+    ],
+    "min_usage_fee_usd": 0.0,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 15.8,
+    "stated_avg_cents_1000": 11.8,
+    "stated_avg_cents_2000": 12.6,
+    "term_months": 14,
+    "termination_fee_usd": 150.0,
+    "termination_fee_per_month_usd": null,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "36171",
+   "company": "Constellation NewEnergy Inc",
+   "product": "36 Month Usage Bill Credit",
+   "advertised_cents_1000": 13.2,
+   "status": "needs_review",
+   "terms": {
+    "base_charge_usd": null,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 9.64
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [
+     {
+      "amount_usd": 35.0,
+      "min_kwh": 1000,
+      "max_kwh": null
+     },
+     {
+      "amount_usd": 15.0,
+      "min_kwh": 2000,
+      "max_kwh": null
+     }
+    ],
+    "min_usage_fee_usd": 0.0,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 17.2,
+    "stated_avg_cents_1000": 13.2,
+    "stated_avg_cents_2000": 14.0,
+    "term_months": 36,
+    "termination_fee_usd": 150.0,
+    "termination_fee_per_month_usd": null,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "34634",
+   "company": "AE Texas",
+   "product": "Smart Secure 36",
+   "advertised_cents_1000": 14.3,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": 0.0,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 7.29
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 14.8,
+    "stated_avg_cents_1000": 14.3,
+    "stated_avg_cents_2000": 14.1,
+    "term_months": 36,
+    "termination_fee_usd": null,
+    "termination_fee_per_month_usd": 20.0,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "36178",
+   "company": "Atlantex Power",
+   "product": "Luminous 6",
+   "advertised_cents_1000": 14.0,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": 0.0,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 6.99
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 14.5,
+    "stated_avg_cents_1000": 14.0,
+    "stated_avg_cents_2000": 13.8,
+    "term_months": 6,
+    "termination_fee_usd": null,
+    "termination_fee_per_month_usd": 20.0,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "29410",
+   "company": "BKV Energy",
+   "product": "Daisy 12",
+   "advertised_cents_1000": 13.3,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": 0.0,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 6.22464
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 13.8,
+    "stated_avg_cents_1000": 13.3,
+    "stated_avg_cents_2000": 13.0,
+    "term_months": 12,
+    "termination_fee_usd": null,
+    "termination_fee_per_month_usd": 20.0,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "16509",
+   "company": "Champion Energy Services LLC",
+   "product": "Champ Saver-12",
+   "advertised_cents_1000": 14.1,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": 0.0,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 7.0
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 14.5,
+    "stated_avg_cents_1000": 14.1,
+    "stated_avg_cents_2000": 13.8,
+    "term_months": 12,
+    "termination_fee_usd": 150.0,
+    "termination_fee_per_month_usd": null,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "27821",
+   "company": "CleanSky Energy",
+   "product": "Embrace Green 12 - New Customer Special",
+   "advertised_cents_1000": 13.2,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": 0.0,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 6.2
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5333,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 13.7,
+    "stated_avg_cents_1000": 13.2,
+    "stated_avg_cents_2000": 13.0,
+    "term_months": 12,
+    "termination_fee_usd": 75.0,
+    "termination_fee_per_month_usd": null,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "35777",
+   "company": "Companion Energy",
+   "product": "Companion + Perks 12",
+   "advertised_cents_1000": 12.4,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": null,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 5.39
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 12.9,
+    "stated_avg_cents_1000": 12.4,
+    "stated_avg_cents_2000": 12.2,
+    "term_months": 12,
+    "termination_fee_usd": 150.0,
+    "termination_fee_per_month_usd": null,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "26029",
+   "company": "Direct Energy",
+   "product": "Autopay Texas 18",
+   "advertised_cents_1000": 14.8,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": 4.95,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 7.2963
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 15.8,
+    "stated_avg_cents_1000": 14.8,
+    "stated_avg_cents_2000": 14.3,
+    "term_months": 18,
+    "termination_fee_usd": 180.0,
+    "termination_fee_per_month_usd": null,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "16205",
+   "company": "Discount Power",
+   "product": "Saver 12",
+   "advertised_cents_1000": 13.3,
+   "status": "needs_review",
+   "terms": {
+    "base_charge_usd": 0.0,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 6.2438
+     }
+    ],
+    "delivery_fixed_usd": null,
+    "delivery_cents_per_kwh": null,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 13.8,
+    "stated_avg_cents_1000": 13.3,
+    "stated_avg_cents_2000": 13.0,
+    "term_months": 12,
+    "termination_fee_usd": 150.0,
+    "termination_fee_per_month_usd": null,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "34902",
+   "company": "Energy Texas",
+   "product": "No Bull 12",
+   "advertised_cents_1000": 11.8,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": 0.0,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 5.298
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 11.8,
+    "stated_avg_cents_1000": 11.8,
+    "stated_avg_cents_2000": 11.9,
+    "term_months": 12,
+    "termination_fee_usd": null,
+    "termination_fee_per_month_usd": 20.0,
+    "autopay_credit_usd": 5.0,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "35884",
+   "company": "Frontier Utilities",
+   "product": "Frontier Power Saver 12",
+   "advertised_cents_1000": 12.4,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": null,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 5.39
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 12.9,
+    "stated_avg_cents_1000": 12.4,
+    "stated_avg_cents_2000": 12.2,
+    "term_months": 12,
+    "termination_fee_usd": 150.0,
+    "termination_fee_per_month_usd": null,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "33813",
+   "company": "Infuse Energy",
+   "product": "Essential Infusion 3",
+   "advertised_cents_1000": 11.4,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": 2.0,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 4.138
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 12.1,
+    "stated_avg_cents_1000": 11.4,
+    "stated_avg_cents_2000": 11.0,
+    "term_months": 3,
+    "termination_fee_usd": 100.0,
+    "termination_fee_per_month_usd": null,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "31818",
+   "company": "Payless Power",
+   "product": "PTC 12 Month - Postpaid",
+   "advertised_cents_1000": 14.8,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": 0.0,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 7.7
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 15.2,
+    "stated_avg_cents_1000": 14.8,
+    "stated_avg_cents_2000": 14.5,
+    "term_months": 12,
+    "termination_fee_usd": 199.0,
+    "termination_fee_per_month_usd": null,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "24816",
+   "company": "Reliant",
+   "product": "Reliant Power On 24 Plan",
+   "advertised_cents_1000": 15.3,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": 5.0,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 7.7938
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 16.3,
+    "stated_avg_cents_1000": 15.3,
+    "stated_avg_cents_2000": 14.8,
+    "term_months": 24,
+    "termination_fee_usd": 295.0,
+    "termination_fee_per_month_usd": null,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "30349",
+   "company": "Revolution Energy LLC",
+   "product": "Stars and Stripes 9",
+   "advertised_cents_1000": 13.2,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": 4.0,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 5.795
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 14.1,
+    "stated_avg_cents_1000": 13.2,
+    "stated_avg_cents_2000": 12.8,
+    "term_months": 9,
+    "termination_fee_usd": 175.0,
+    "termination_fee_per_month_usd": null,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "35059",
+   "company": "Rhythm",
+   "product": "Digital Choice 12",
+   "advertised_cents_1000": 11.8,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": 0.0,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 5.298
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 11.8,
+    "stated_avg_cents_1000": 11.8,
+    "stated_avg_cents_2000": 11.9,
+    "term_months": 12,
+    "termination_fee_usd": null,
+    "termination_fee_per_month_usd": 20.0,
+    "autopay_credit_usd": 5.0,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "34446",
+   "company": "Think Energy",
+   "product": "Think Basic 3",
+   "advertised_cents_1000": 10.5,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": 4.95,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 3.0
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 11.5,
+    "stated_avg_cents_1000": 10.5,
+    "stated_avg_cents_2000": 10.1,
+    "term_months": 3,
+    "termination_fee_usd": null,
+    "termination_fee_per_month_usd": null,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "35928",
+   "company": "Varsity Energy LLC",
+   "product": "TOUCHDOWN 12",
+   "advertised_cents_1000": 12.1,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": 0.0,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 5.0
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 12.5,
+    "stated_avg_cents_1000": 12.1,
+    "stated_avg_cents_2000": 11.8,
+    "term_months": 12,
+    "termination_fee_usd": 150.0,
+    "termination_fee_per_month_usd": null,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "35654",
+   "company": "AE Texas",
+   "product": "Smart Secure 6",
+   "advertised_cents_1000": 12.0,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": 0.0,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 4.99
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 12.5,
+    "stated_avg_cents_1000": 12.0,
+    "stated_avg_cents_2000": 11.8,
+    "term_months": 6,
+    "termination_fee_usd": null,
+    "termination_fee_per_month_usd": 20.0,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "22143",
+   "company": "Amigo Energy",
+   "product": "Sustainable Lifestyle - 3",
+   "advertised_cents_1000": 10.3,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": null,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 2.8
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 11.2,
+    "stated_avg_cents_1000": 10.3,
+    "stated_avg_cents_2000": 9.8,
+    "term_months": 3,
+    "termination_fee_usd": 175.0,
+    "termination_fee_per_month_usd": null,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": 49.99
+   }
+  },
+  {
+   "plan_id": "36184",
+   "company": "Atlantex Power",
+   "product": "Luminous 36",
+   "advertised_cents_1000": 16.3,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": 0.0,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 9.29
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 16.8,
+    "stated_avg_cents_1000": 16.3,
+    "stated_avg_cents_2000": 16.1,
+    "term_months": 36,
+    "termination_fee_usd": null,
+    "termination_fee_per_month_usd": 20.0,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "29435",
+   "company": "BKV Energy",
+   "product": "Daisy 36",
+   "advertised_cents_1000": 13.7,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": 0.0,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 6.67374
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 14.2,
+    "stated_avg_cents_1000": 13.7,
+    "stated_avg_cents_2000": 13.5,
+    "term_months": 36,
+    "termination_fee_usd": null,
+    "termination_fee_per_month_usd": 20.0,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "34369",
+   "company": "Budget Power",
+   "product": "No Gimmicks 12",
+   "advertised_cents_1000": 11.8,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": 0.0,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 4.793
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 12.3,
+    "stated_avg_cents_1000": 11.8,
+    "stated_avg_cents_2000": 11.6,
+    "term_months": 12,
+    "termination_fee_usd": 75.0,
+    "termination_fee_per_month_usd": null,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "16511",
+   "company": "Champion Energy Services LLC",
+   "product": "Champ Saver-24",
+   "advertised_cents_1000": 15.0,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": 0.0,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 7.9
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 15.4,
+    "stated_avg_cents_1000": 15.0,
+    "stated_avg_cents_2000": 14.7,
+    "term_months": 24,
+    "termination_fee_usd": 250.0,
+    "termination_fee_per_month_usd": null,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "27823",
+   "company": "CleanSky Energy",
+   "product": "Embrace Green 24 - New Customer Special",
+   "advertised_cents_1000": 13.4,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": 0.0,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 6.4
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5333,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 13.9,
+    "stated_avg_cents_1000": 13.4,
+    "stated_avg_cents_2000": 13.2,
+    "term_months": 24,
+    "termination_fee_usd": 150.0,
+    "termination_fee_per_month_usd": null,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "35944",
+   "company": "Companion Energy",
+   "product": "Companion + Perks 6",
+   "advertised_cents_1000": 10.7,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": null,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 3.69
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 11.2,
+    "stated_avg_cents_1000": 10.7,
+    "stated_avg_cents_2000": 10.5,
+    "term_months": 6,
+    "termination_fee_usd": 150.0,
+    "termination_fee_per_month_usd": null,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "26872",
+   "company": "Direct Energy",
+   "product": "Autopay Texas 24",
+   "advertised_cents_1000": 15.3,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": 4.95,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 7.7963
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 16.3,
+    "stated_avg_cents_1000": 15.3,
+    "stated_avg_cents_2000": 14.8,
+    "term_months": 24,
+    "termination_fee_usd": 295.0,
+    "termination_fee_per_month_usd": null,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "21784",
+   "company": "Discount Power",
+   "product": "Saver 24",
+   "advertised_cents_1000": 13.8,
+   "status": "needs_review",
+   "terms": {
+    "base_charge_usd": 0.0,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 6.7438
+     }
+    ],
+    "delivery_fixed_usd": null,
+    "delivery_cents_per_kwh": null,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 14.3,
+    "stated_avg_cents_1000": 13.8,
+    "stated_avg_cents_2000": 13.5,
+    "term_months": 24,
+    "termination_fee_usd": 295.0,
+    "termination_fee_per_month_usd": null,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "34912",
+   "company": "Energy Texas",
+   "product": "No Bull 24",
+   "advertised_cents_1000": 13.3,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": 0.0,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 6.798
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 13.3,
+    "stated_avg_cents_1000": 13.3,
+    "stated_avg_cents_2000": 13.4,
+    "term_months": 24,
+    "termination_fee_usd": null,
+    "termination_fee_per_month_usd": 20.0,
+    "autopay_credit_usd": 5.0,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "35897",
+   "company": "Frontier Utilities",
+   "product": "Frontier Power Saver 6",
+   "advertised_cents_1000": 10.7,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": null,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 3.69
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 11.2,
+    "stated_avg_cents_1000": 10.7,
+    "stated_avg_cents_2000": 10.5,
+    "term_months": 6,
+    "termination_fee_usd": 150.0,
+    "termination_fee_per_month_usd": null,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "28048",
+   "company": "Gexa Energy",
+   "product": "Gexa Eco Choice 3",
+   "advertised_cents_1000": 10.2,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": null,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 3.19
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 10.7,
+    "stated_avg_cents_1000": 10.2,
+    "stated_avg_cents_2000": 10.0,
+    "term_months": 3,
+    "termination_fee_usd": 150.0,
+    "termination_fee_per_month_usd": null,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "33853",
+   "company": "Infuse Energy",
+   "product": "Essential Infusion 6",
+   "advertised_cents_1000": 12.3,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": 2.0,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 5.029
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 13.0,
+    "stated_avg_cents_1000": 12.3,
+    "stated_avg_cents_2000": 11.9,
+    "term_months": 6,
+    "termination_fee_usd": 150.0,
+    "termination_fee_per_month_usd": null,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "17287",
+   "company": "Just Energy",
+   "product": "Sustainable Living Bundle - 3",
+   "advertised_cents_1000": 10.2,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": null,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 2.7
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 11.1,
+    "stated_avg_cents_1000": 10.2,
+    "stated_avg_cents_2000": 9.7,
+    "term_months": 3,
+    "termination_fee_usd": 175.0,
+    "termination_fee_per_month_usd": null,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": 49.99
+   }
+  },
+  {
+   "plan_id": "31820",
+   "company": "Payless Power",
+   "product": "PTC 6 Month - Postpaid",
+   "advertised_cents_1000": 14.2,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": 0.0,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 7.1
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 14.6,
+    "stated_avg_cents_1000": 14.2,
+    "stated_avg_cents_2000": 13.9,
+    "term_months": 6,
+    "termination_fee_usd": 149.0,
+    "termination_fee_per_month_usd": null,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "25236",
+   "company": "Reliant",
+   "product": "Reliant Power On 12 Plan",
+   "advertised_cents_1000": 14.8,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": 5.0,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 7.2938
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 15.8,
+    "stated_avg_cents_1000": 14.8,
+    "stated_avg_cents_2000": 14.3,
+    "term_months": 12,
+    "termination_fee_usd": 150.0,
+    "termination_fee_per_month_usd": null,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "30389",
+   "company": "Revolution Energy LLC",
+   "product": "Stars and Stripes 12",
+   "advertised_cents_1000": 12.9,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": 4.0,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 5.469
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 13.8,
+    "stated_avg_cents_1000": 12.9,
+    "stated_avg_cents_2000": 12.5,
+    "term_months": 12,
+    "termination_fee_usd": 200.0,
+    "termination_fee_per_month_usd": null,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "35813",
+   "company": "Rhythm",
+   "product": "Digital Choice 24",
+   "advertised_cents_1000": 13.3,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": 0.0,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 6.798
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 13.3,
+    "stated_avg_cents_1000": 13.3,
+    "stated_avg_cents_2000": 13.4,
+    "term_months": 24,
+    "termination_fee_usd": null,
+    "termination_fee_per_month_usd": 20.0,
+    "autopay_credit_usd": 5.0,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "26309",
+   "company": "Spark Energy LLC",
+   "product": "Choose 12",
+   "advertised_cents_1000": 12.9,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": 0.0,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 5.89
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": 0.0,
+    "min_usage_fee_below_kwh": 1000.0,
+    "stated_avg_cents_500": 13.4,
+    "stated_avg_cents_1000": 12.9,
+    "stated_avg_cents_2000": 12.7,
+    "term_months": 12,
+    "termination_fee_usd": 100.0,
+    "termination_fee_per_month_usd": null,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "22161",
+   "company": "Tara Energy",
+   "product": "Sustainable Home Bundle - 3",
+   "advertised_cents_1000": 10.3,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": null,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 2.8
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 11.2,
+    "stated_avg_cents_1000": 10.3,
+    "stated_avg_cents_2000": 9.8,
+    "term_months": 3,
+    "termination_fee_usd": 175.0,
+    "termination_fee_per_month_usd": null,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": 49.99
+   }
+  },
+  {
+   "plan_id": "34473",
+   "company": "Think Energy",
+   "product": "Think Clean 12",
+   "advertised_cents_1000": 14.3,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": 4.95,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 6.74
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 15.3,
+    "stated_avg_cents_1000": 14.3,
+    "stated_avg_cents_2000": 13.8,
+    "term_months": 12,
+    "termination_fee_usd": 200.0,
+    "termination_fee_per_month_usd": null,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "38015",
+   "company": "Varsity Energy LLC",
+   "product": "TOUCHDOWN 24",
+   "advertised_cents_1000": 12.6,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": 0.0,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 5.5
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 13.0,
+    "stated_avg_cents_1000": 12.6,
+    "stated_avg_cents_2000": 12.3,
+    "term_months": 24,
+    "termination_fee_usd": 150.0,
+    "termination_fee_per_month_usd": null,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  },
+  {
+   "plan_id": "24621",
+   "company": "Amigo Energy",
+   "product": "Basics PTC - 36",
+   "advertised_cents_1000": 15.5,
+   "status": "ok",
+   "terms": {
+    "base_charge_usd": null,
+    "energy_tiers": [
+     {
+      "from_kwh": 0.0,
+      "to_kwh": null,
+      "cents_per_kwh": 8.4
+     }
+    ],
+    "delivery_fixed_usd": 4.9,
+    "delivery_cents_per_kwh": 6.5611,
+    "delivery_included_in_energy": false,
+    "usage_credits": [],
+    "min_usage_fee_usd": null,
+    "min_usage_fee_below_kwh": null,
+    "stated_avg_cents_500": 15.9,
+    "stated_avg_cents_1000": 15.5,
+    "stated_avg_cents_2000": 15.2,
+    "term_months": 36,
+    "termination_fee_usd": 175.0,
+    "termination_fee_per_month_usd": null,
+    "autopay_credit_usd": null,
+    "signup_fee_usd": null
+   }
+  }
+ ]
+}
