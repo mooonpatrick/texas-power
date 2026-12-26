@@ -4,7 +4,8 @@ import json
 import duckdb
 import pytest
 
-from efl.load import OFFER_COLUMNS, load, read_usage
+from efl import rank
+from efl.load import OFFER_COLUMNS, flat_usage, load, read_usage
 from efl.rank import build
 from efl.schema import EnergyTier, UsageCredit
 from efl.verify import monthly_cost
@@ -22,6 +23,9 @@ PLANS = {
                                        EnergyTier(from_kwh=1000, to_kwh=None, cents_per_kwh=14)]),
     "minfee": make_terms(min_usage_fee_usd=9.95, min_usage_fee_below_kwh=400, base_charge_usd=None),
     "bundled": make_terms(delivery_fixed_usd=None, delivery_cents_per_kwh=None, delivery_included_in_energy=True),
+    "autopay": make_terms(autopay_credit_usd=5),
+    "signup": make_terms(signup_fee_usd=60),
+    "short": make_terms(term_months=3),
     "unpriced": make_terms(energy_tiers=None),
     "gap": make_terms(energy_tiers=[EnergyTier(from_kwh=0, to_kwh=500, cents_per_kwh=8),
                                     EnergyTier(from_kwh=900, to_kwh=None, cents_per_kwh=14)]),
@@ -58,7 +62,7 @@ def warehouse(tmp_path_factory):
     folder = tmp_path_factory.mktemp("warehouse")
     write_inputs(folder, FAKE_KWH)
     db_path = folder / "test.duckdb"
-    load(db_path, folder, folder / "usage.csv", folder / "current.json")
+    load(db_path, folder, read_usage(folder / "usage.csv"), folder / "current.json")
     build(db_path, "fake", **DELIVERY)
     with duckdb.connect(str(db_path), read_only=True) as con:
         yield con
@@ -80,7 +84,9 @@ def test_ranking_order_and_unpriced_plans(warehouse):
     ranks = {plan_id: (rank, cost) for plan_id, rank, cost in rows}
     assert ranks.pop("unpriced") == ranks.pop("gap") == (None, None)
     ranks.pop("current")
-    expected = {p: sum(monthly_cost(PLANS[p], kwh) for kwh in FAKE_KWH) for p in ranks}
+    expected = {p: sum(monthly_cost(PLANS[p], kwh) for kwh in FAKE_KWH) + (PLANS[p].signup_fee_usd or 0) for p in ranks}
+    # Contracts under 12 months are ranked apart
+    assert ranks.pop("short") == (1, pytest.approx(expected.pop("short"), abs=0.01))
     assert sorted(ranks, key=lambda p: ranks[p][0]) == sorted(expected, key=expected.get)
     assert ranks["credit"][1] == pytest.approx(expected["credit"], abs=0.01)
 
@@ -103,9 +109,32 @@ def test_credit_months_and_near_threshold(warehouse):
 def test_incomplete_year_fails_the_build(tmp_path):
     write_inputs(tmp_path, FAKE_KWH[:11])
     db_path = tmp_path / "test.duckdb"
-    load(db_path, tmp_path, tmp_path / "usage.csv")
+    load(db_path, tmp_path, read_usage(tmp_path / "usage.csv"))
     with pytest.raises(RuntimeError, match="usage_covers_twelve_months"):
         build(db_path, "fake")
+
+
+def test_flat_usage_ranks_verified_plans_without_private_files(tmp_path, monkeypatch, capsys):
+    write_inputs(tmp_path, FAKE_KWH)
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(rank, "DATA_DIR", tmp_path)
+    monkeypatch.setattr("sys.argv", ["rank", "--flat-kwh", "300", "--verified-only", "--method", "fake"])
+    rank.main()
+    with duckdb.connect(str(tmp_path / "flat_usage.duckdb"), read_only=True) as con:
+        rows = con.execute("""select plan_id, annual_cost_usd, avg_cents_per_kwh, advertised_cents_1000, advertised_rank
+                              from marts.plan_ranking where is_full_year""").fetchall()
+        short = con.execute("select plan_id, cost_rank from marts.plan_ranking where not is_full_year").fetchall()
+    assert short == [("short", 1)]
+    # The only other plan that matches its label. Its fee applies below 400 kWh; delivery uses the project rates
+    monthly = 300 * (0.10 + 0.065611) + 4.90 + 9.95
+    assert rows == [("minfee", pytest.approx(monthly * 12, abs=0.01), pytest.approx(monthly / 3, abs=0.01), 15, 1)]
+    assert f"{len(PLANS) - 2} plans left out" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("kwh", [0, -5, float("nan"), float("inf")])
+def test_bad_flat_usage_is_rejected(kwh):
+    with pytest.raises(ValueError):
+        flat_usage(kwh)
 
 
 @pytest.mark.parametrize("line", ["2025-13,100", "Jan 2025,100", "2025-01,-5", "2025-01,nan"])

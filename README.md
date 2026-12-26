@@ -4,6 +4,35 @@ Texas electricity plans are advertised by their price at exactly 1,000 kWh. Many
 credits that disappear below that level, so the real cost can be very different. This project reads
 the Electricity Facts Label (EFL) of each plan to work out what it costs at any usage.
 
+## Result: the cheapest advertised plans cost the most at 300 kWh
+
+For a home that uses 300 kWh every month, **the three plans with the lowest advertised prices are the three most
+expensive** of the 29 compared. Their price depends on a $125 bill credit that is paid only in months with at
+least 1,000 kWh.
+
+| Plan | Advertised price at 1,000 kWh | Advertised rank | Cost per year at 300 kWh | Actual rank |
+|---|---:|---:|---:|---:|
+| Energy Texas No Bull 12 * | 11.8¢ | 4 (tie) | $425.73 | 1 (tie) |
+| Rhythm Digital Choice 12 * | 11.8¢ | 4 (tie) | $425.73 | 1 (tie) |
+| Budget Power No Gimmicks 12 | 11.8¢ | 4 (tie) | $467.55 | 3 |
+| Varsity Energy TOUCHDOWN 12 | 12.1¢ | 7 | $475.00 | 4 |
+| … | | | | |
+| Budget Power Prime 12 | **6.1¢** | **1** | **$711.88** | **27** |
+| Gexa Energy Gexa Choice Plus 12 | **6.3¢** | **2** | **$719.44** | **28** |
+| Chariot Energy GridPlus 12 | **6.9¢** | **3** | **$741.04** | **29** |
+
+\* Includes a $5 monthly credit that requires autopay and paperless billing.
+
+- **The usage is an example**, not a real household: 300 kWh in each of 12 months.
+- **Claude read the prices from the PDFs. No person has reviewed them yet.** Only plans whose recomputed prices
+  match the label within 0.05¢ are included.
+- This is a sample of 50 labels collected on 2026-12-26 for the CenterPoint area, not the whole market. Of these,
+  29 are in the table's ranking, 13 are contracts under 12 months and are ranked apart, and 8 did not pass the price check.
+- Three of the excluded plans have the same $125 credit. They differ from the label by 0.061¢, just over the limit, and would cost about $870 a year.
+- Every plan uses the same delivery rates ($4.90 a month plus 6.5611¢ per kWh). Taxes are not included.
+
+Reproduce it with `python -m efl.rank --flat-kwh 300 --verified-only` after collecting and extracting the labels.
+
 ## Status
 
 Working: collection, a rule-based extractor, price verification, a DuckDB warehouse built with dbt,
@@ -22,6 +51,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m efl.run --method rules
 .venv/bin/python -m efl.run --method llm    # prints a cost estimate, sends nothing
 .venv/bin/python -m efl.rank                # needs private/monthly_usage.csv
+.venv/bin/python -m efl.rank --flat-kwh 300 --verified-only   # example usage, no private files
 .venv/bin/python -m efl.label               # table for reviewing the answers, saved to evaluation/truth.csv
 .venv/bin/python -m efl.evaluate            # field accuracy against those values
 .venv/bin/python -m pytest
@@ -34,7 +64,8 @@ Paid calls run only with `--accept-cost`.
 ## Verification
 
 Average prices at 500, 1,000 and 2,000 kWh are recomputed from the extracted terms and compared with
-the label and the Power to Choose listing. A difference above 0.05¢, half of the last printed digit,
+the label and the Power to Choose listing. Like the labels, the check includes autopay credits and 1/12 of a
+required sign-up fee. A difference above 0.05¢, half of the last printed digit,
 or a missing price marks the plan `needs_review`.
 
 ## Accuracy
@@ -63,6 +94,9 @@ per company, drawn with a fixed seed before any new label was extracted (`evalua
 by 12 months of usage. Each month includes the energy, base and delivery charges, the minimum usage
 fee and any bill credit earned at that month's usage.
 
+- Autopay is assumed to stay on, so autopay credits count and fees for not using it do not. A required sign-up
+  fee is added once. Neither field is part of the accuracy score.
+- Contracts under 12 months are ranked apart, because the price after they end is unknown.
 - Usage is a CSV with `month` (`2026-01`) and `kwh` columns, covering 12 consecutive months.
 - Delivery rates change over time, so labels issued on different dates are not comparable as printed.
   The ranking applies one set of CenterPoint rates to every plan. Verification still uses each label's own.

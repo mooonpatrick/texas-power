@@ -5,10 +5,12 @@ USAGE_LEVELS = (500, 1000, 2000)
 # Labels print one decimal, so a correct price can be off by half of the last digit.
 TOLERANCE_CENTS = 0.05
 EPSILON = 1e-6
+# Labels with a sign-up fee say their average prices include 1/12 of it
+SIGNUP_FEE_SHARE = 1 / 12
 
 
 def monthly_cost(terms: EflTerms, kwh: float) -> float | None:
-    """Bill in USD before taxes, or None if a required price is missing."""
+    """Bill in USD before taxes and one-time fees, with autopay on. None if a required price is missing."""
     if not terms.energy_tiers:
         return None
     if not terms.delivery_included_in_energy and None in (
@@ -27,6 +29,7 @@ def monthly_cost(terms: EflTerms, kwh: float) -> float | None:
 
     cost = energy_cents / 100 + (terms.base_charge_usd or 0)
     cost += (terms.delivery_fixed_usd or 0) + kwh * (terms.delivery_cents_per_kwh or 0) / 100
+    cost -= terms.autopay_credit_usd or 0
     for credit in terms.usage_credits:
         if kwh >= credit.min_kwh and (credit.max_kwh is None or kwh <= credit.max_kwh):
             cost -= credit.amount_usd
@@ -44,7 +47,7 @@ def verify(terms: EflTerms, listed_cents: dict[int, float] | None = None) -> dic
     for kwh in USAGE_LEVELS:
         stated = getattr(terms, f"stated_avg_cents_{kwh}")
         cost = monthly_cost(terms, kwh)
-        computed = None if cost is None else cost / kwh * 100
+        computed = None if cost is None else (cost + (terms.signup_fee_usd or 0) * SIGNUP_FEE_SHARE) / kwh * 100
         levels[kwh] = {"stated": stated, "computed": None if computed is None else round(computed, 4)}
         if stated is None:
             reasons.append(f"{kwh} kWh: stated price missing")

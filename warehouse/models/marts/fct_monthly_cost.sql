@@ -51,6 +51,7 @@ components as (
             else 0
         end as min_usage_fee_usd,
         coalesce(c.credit_usd, 0) as credit_usd,
+        coalesce(pm.autopay_credit_usd, 0) as autopay_credit_usd,
         coalesce(c.is_near_credit_threshold, false) as is_near_credit_threshold
     from plan_month as pm
     left join energy as e using (plan_id, usage_month)
@@ -59,5 +60,6 @@ components as (
 
 select
     *,
-    energy_usd + base_usd + delivery_fixed_usd + delivery_usage_usd + min_usage_fee_usd - credit_usd as total_usd
+    energy_usd + base_usd + delivery_fixed_usd + delivery_usage_usd + min_usage_fee_usd
+        - credit_usd - autopay_credit_usd as total_usd
 from components

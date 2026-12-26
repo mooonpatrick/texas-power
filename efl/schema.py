@@ -33,3 +33,8 @@ class EflTerms(BaseModel):
     termination_fee_usd: float | None = Field(description="Flat early termination fee")
     termination_fee_per_month_usd: float | None = Field(
         description="Early termination fee charged per remaining month")
+    # Not scored: the answers in evaluation/truth.csv do not cover these two
+    autopay_credit_usd: float | None = Field(
+        default=None, description="Monthly credit for automatic payment that the average prices include")
+    signup_fee_usd: float | None = Field(
+        default=None, description="One-time fee required to enroll that the average prices include a share of")

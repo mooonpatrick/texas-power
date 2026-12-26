@@ -18,6 +18,16 @@ def test_correct_label_passes():
     assert verify(make_terms())["status"] == "ok"
 
 
+@pytest.mark.parametrize("extra, stated", [
+    ({"autopay_credit_usd": 5}, (15.0, 15.0, 15.0)),
+    ({"signup_fee_usd": 60}, (17.0, 16.0, 15.5)),
+])
+def test_autopay_credit_and_signup_fee_count_in_the_average_price(extra, stated):
+    prices = dict(zip(("stated_avg_cents_500", "stated_avg_cents_1000", "stated_avg_cents_2000"), stated))
+    assert verify(make_terms(**extra, **prices))["status"] == "ok"
+    assert verify(make_terms(**prices))["status"] == "needs_review"
+
+
 def test_wrong_energy_rate_is_flagged():
     wrong = make_terms(energy_tiers=[EnergyTier(from_kwh=0, to_kwh=None, cents_per_kwh=11)])
     result = verify(wrong)

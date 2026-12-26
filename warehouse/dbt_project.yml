@@ -7,6 +7,8 @@ flags:
 
 vars:
   extraction_method: claude_code
+  # Leave out plans whose recomputed prices do not match the label
+  verified_only: false
   # Share of a credit's kWh threshold that counts as "close to it"
   near_threshold: 0.05
   # CenterPoint rates since 2026-10-03, as printed on current labels. Labels issued earlier

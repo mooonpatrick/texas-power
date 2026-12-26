@@ -105,6 +105,12 @@ def test_score_separates_missed_from_wrong():
     assert result["delivery_included_in_energy"]["correct"] == 3
 
 
+def test_autopay_credit_and_signup_fee_are_not_scored():
+    result = score([(make_terms(), make_terms(autopay_credit_usd=5, signup_fee_usd=60))])
+    assert set(result) == set(FIELDS) and all(c["correct"] == 1 for c in result.values())
+    assert not {"autopay_credit_usd", "signup_fee_usd"} & set(FIELDS)
+
+
 def test_open_ended_tier_differs_from_one_ending_at_zero():
     truth = make_terms(energy_tiers=[EnergyTier(from_kwh=0, to_kwh=None, cents_per_kwh=8)])
     other = make_terms(energy_tiers=[EnergyTier(from_kwh=0, to_kwh=0, cents_per_kwh=8)])

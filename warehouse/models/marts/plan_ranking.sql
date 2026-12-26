@@ -1,13 +1,15 @@
 with yearly as (
     select
         plan_id,
-        sum(kwh) as annual_kwh,
+        sum(f.kwh) as annual_kwh,
         -- One month without a price leaves the whole year unpriced
-        case when count(total_usd) = count(*) then sum(total_usd) end as annual_cost,
-        count(*) filter (where credit_usd > 0) as credit_months,
-        count(*) filter (where is_near_credit_threshold) as near_credit_threshold_months,
-        count(*) filter (where is_estimated) as estimated_months
-    from {{ ref('fct_monthly_cost') }}
+        case when count(f.total_usd) = count(*)
+            then sum(f.total_usd) + coalesce(any_value(p.signup_fee_usd), 0) end as annual_cost,
+        count(*) filter (where f.credit_usd > 0) as credit_months,
+        count(*) filter (where f.is_near_credit_threshold) as near_credit_threshold_months,
+        count(*) filter (where f.is_estimated) as estimated_months
+    from {{ ref('fct_monthly_cost') }} as f
+    inner join {{ ref('dim_plan') }} as p using (plan_id)
     group by plan_id
 ),
 
@@ -19,9 +21,15 @@ current_plan as (
 )
 
 select
-    case when y.annual_cost is not null then rank() over (order by y.annual_cost nulls last) end as cost_rank,
+    case when y.annual_cost is not null then rank() over (
+        partition by p.is_full_year order by round(y.annual_cost, 2) nulls last) end as cost_rank,
+    case when p.advertised_cents_1000 is not null
+        then rank() over (
+            partition by p.is_full_year order by p.advertised_cents_1000 nulls last) end as advertised_rank,
+    p.advertised_cents_1000,
     p.plan_id,
     p.is_current,
+    p.is_full_year,
     p.company,
     p.product,
     p.term_months,

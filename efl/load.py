@@ -31,6 +31,13 @@ def read_usage(path):
     return rows
 
 
+def flat_usage(kwh):
+    """Example usage: the same kWh in each month of a year."""
+    if not 0 < kwh < float("inf"):
+        raise ValueError("flat usage must be more than zero")
+    return [(f"2026-{month:02d}", kwh, "flat example", None) for month in range(1, 13)]
+
+
 def read_terms(data_dir, records):
     rows = []
     for folder in sorted((Path(data_dir) / "extracted").iterdir()):
@@ -43,8 +50,9 @@ def read_terms(data_dir, records):
                 continue
             terms = EflTerms(**saved["terms"])
             listed = {kwh: float(record[f"kwh{kwh}"]) * 100 for kwh in USAGE_LEVELS}
-            status = verify(terms, listed)["status"]
-            rows.append((record["idKey"], folder.name, status, terms.model_dump_json()))
+            result = verify(terms, listed)
+            rows.append((record["idKey"], folder.name, result["status"], "; ".join(result["reasons"]),
+                         terms.model_dump_json()))
     return rows
 
 
@@ -54,7 +62,8 @@ def read_current_plan(path, collected):
     terms = EflTerms(**plan["terms"])
     offer = {"id_key": CURRENT, "tdu": plan["tdu"], "company": plan["company"], "product": plan["product"]}
     offer_row = (*(offer.get(c) for c in OFFER_COLUMNS.values()), collected)
-    return offer_row, (CURRENT, CURRENT, verify(terms)["status"], terms.model_dump_json())
+    result = verify(terms)
+    return offer_row, (CURRENT, CURRENT, result["status"], "; ".join(result["reasons"]), terms.model_dump_json())
 
 
 def _replace_table(con, name, columns, rows):
@@ -63,14 +72,13 @@ def _replace_table(con, name, columns, rows):
         con.executemany(f"insert into raw.{name} values ({', '.join('?' * len(rows[0]))})", rows)
 
 
-def load(db_path, data_dir, usage_path, current_plan_path=None):
+def load(db_path, data_dir, usage_rows, current_plan_path=None):
     data_dir = Path(data_dir)
     manifest = json.loads((data_dir / "manifest.json").read_text())
     collected = manifest["collected"]
     offers = load_offers(data_dir / f"offers_{collected}.csv")
     offer_rows = [(*(o[c] for c in OFFER_COLUMNS), collected) for o in offers]
     term_rows = read_terms(data_dir, manifest["saved"])
-    usage_rows = read_usage(usage_path)
     if current_plan_path:
         offer_row, term_row = read_current_plan(current_plan_path, collected)
         offer_rows.append(offer_row)
@@ -81,6 +89,6 @@ def load(db_path, data_dir, usage_path, current_plan_path=None):
         con.execute("create schema if not exists raw")
         _replace_table(con, "offers", ", ".join(f"{c} varchar" for c in OFFER_COLUMNS.values())
                        + ", collected_on date", offer_rows)
-        _replace_table(con, "efl_terms", "id_key varchar, method varchar, status varchar, terms json", term_rows)
+        _replace_table(con, "efl_terms", "id_key varchar, method varchar, status varchar, reasons varchar, terms json", term_rows)
         _replace_table(con, "monthly_usage", "month varchar, kwh double, source varchar, note varchar", usage_rows)
         con.execute("commit")
