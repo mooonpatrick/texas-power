@@ -6,10 +6,11 @@ the Electricity Facts Label (EFL) of each plan to work out what it costs at any 
 
 ## Status
 
-Working: collection, a rule-based extractor and price verification.
+Working: collection, a rule-based extractor, price verification, a DuckDB warehouse built with dbt,
+and a yearly cost ranking.
 Written but not yet run on real labels: the Claude API extractor. Ten labels were read by Claude in an
 interactive Claude Code session instead (`--method claude_code`). That is not an automated or blind result.
-Planned: DuckDB storage, yearly cost ranking, accuracy evaluation, Streamlit app, daily runs.
+Planned: accuracy evaluation, Streamlit app, daily runs.
 
 ## Usage
 
@@ -18,6 +19,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m efl.collect --tdu CENTERPOINT --limit 10
 .venv/bin/python -m efl.run --method rules
 .venv/bin/python -m efl.run --method llm    # prints a cost estimate, sends nothing
+.venv/bin/python -m efl.rank                # needs private/monthly_usage.csv
 .venv/bin/python -m pytest
 ```
 
@@ -30,6 +32,18 @@ Paid calls run only with `--accept-cost`.
 Average prices at 500, 1,000 and 2,000 kWh are recomputed from the extracted terms and compared with
 the label and the Power to Choose listing. A difference above 0.05¢, half of the last printed digit,
 or a missing price marks the plan `needs_review`.
+
+## Yearly ranking
+
+`efl.rank` loads the collected files into DuckDB, runs the dbt project in `warehouse/` and ranks plans
+by 12 months of usage. Each month includes the energy, base and delivery charges, the minimum usage
+fee and any bill credit earned at that month's usage.
+
+- Usage is a CSV with `month` (`2026-01`) and `kwh` columns, covering 12 consecutive months.
+- Delivery rates change over time, so labels issued on different dates are not comparable as printed.
+  The ranking applies one set of CenterPoint rates to every plan. Verification still uses each label's own.
+- An optional `private/current_plan.json` adds your own plan to the ranking.
+- Taxes are not included. Tests use made-up usage and compare the SQL with the Python calculation.
 
 ## Data
 

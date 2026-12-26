@@ -9,6 +9,7 @@ Computes what Texas electricity plans really cost at a given usage, from Power t
 - Report only numbers produced by an actual run.
 - Extraction: use null for values the label does not state. Never guess.
 - Verification: do not raise the 0.05¢ tolerance to make a plan pass. Mark it `needs_review`.
+- Ranking: price every plan with the same delivery rates, set in `warehouse/dbt_project.yml`.
 - Collection: check `robots.txt`, wait between requests, skip sites that disallow access.
 - Write code, comments, docs, commit messages and UI text in English. Comment only where needed.
 - Commit or push only when asked.
@@ -16,4 +17,5 @@ Computes what Texas electricity plans really cost at a given usage, from Power t
 ## Commands
 - `python -m efl.collect`
 - `python -m efl.run --method rules`
+- `python -m efl.rank` (reads `private/`, runs dbt in `warehouse/`)
 - `python -m pytest`
