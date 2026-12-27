@@ -14,6 +14,8 @@ from efl.flat_rank import rank_plans, ranked_plans
 from efl.verify import monthly_cost
 
 MIN_KWH, MAX_KWH = 100, 3000
+# EIA: 2020 household survey (US, kWh a year / 12) and 2024 average monthly use (Texas), rounded to the slider step
+TYPICAL_KWH = {"Apartment": 510, "One person": 600, "Texas average": 1100}
 FULL_YEAR, SHORT = "12 months or more", "Under 12 months"
 LINE, INK = "#B84A0B", "#17323D"
 MAX_WIDTH = 1200
@@ -39,6 +41,26 @@ def headline(rows, kwh):
     ranks = " and ".join(f"{name(row)} ({ordinal(row['cost_rank'])})" for row in leaders)
     return (f"{usage}, the {len(leaders)} plans tied for the lowest advertised price ({price}) "
             f"rank as follows among {len(rows)} by yearly cost: {ranks}.")
+
+
+def extra_cost(rows):
+    """Yearly cost above the cheapest plan, for the plans with the lowest advertised price."""
+    cheapest = rows[0]["annual_cost_usd"]
+    extra = [row["annual_cost_usd"] - cheapest for row in rows if row["advertised_rank"] == 1]
+    low, high = min(extra), max(extra)
+    if high < 0.5:
+        return "It is also the cheapest plan at this usage." if len(extra) == 1 else "They are also the cheapest at this usage."
+    amount = f"${high:,.0f}" if high - low < 0.5 else f"${low:,.0f} to ${high:,.0f}"
+    return f"That is **{amount} more a year** than the cheapest plan.".replace("$", "\\$")
+
+
+def use_typical_kwh():
+    if st.session_state["home"]:
+        st.session_state["kwh"] = TYPICAL_KWH[st.session_state["home"]]
+
+
+def match_typical_home():
+    st.session_state["home"] = next((home for home, k in TYPICAL_KWH.items() if k == st.session_state["kwh"]), None)
 
 
 def bill_chart(terms, kwh):
@@ -90,10 +112,14 @@ with st.container(horizontal_alignment="center"), st.container(width=MAX_WIDTH):
     with left:
         st.title("Texas Electricity Plan Analyzer")
         summary = st.container()
-        kwh = st.slider("kWh used every month", MIN_KWH, MAX_KWH, 300, step=10)
+        st.session_state.setdefault("home", "One person")
+        st.session_state.setdefault("kwh", TYPICAL_KWH["One person"])
+        st.pills("Typical home", list(TYPICAL_KWH), key="home", on_change=use_typical_kwh)
+        kwh = st.slider("kWh used every month", MIN_KWH, MAX_KWH, step=10, key="kwh", on_change=match_typical_home)
         term = st.radio("Contract length", [FULL_YEAR, SHORT], horizontal=True)
         rows = rank_plans([plan for plan in plans if plan["is_full_year"] == (term == FULL_YEAR)], kwh)
         summary.subheader(headline(rows, kwh))
+        summary.write(extra_cost(rows))
 
     with right:
         options = {plan["plan_id"]: plan for plan in sorted(rows, key=lambda r: (r["advertised_rank"], name(r)))}
@@ -114,17 +140,19 @@ with st.container(horizontal_alignment="center"), st.container(width=MAX_WIDTH):
             "Advertised price": [row["advertised_cents_1000"] for row in rows],
             "Advertised rank": [row["advertised_rank"] for row in rows],
             "Cost per year": [row["annual_cost_usd"] for row in rows],
+            "Above cheapest": [row["annual_cost_usd"] - rows[0]["annual_cost_usd"] for row in rows],
         }),
         hide_index=True,
         width="stretch",
         column_config={
             "Actual rank": st.column_config.NumberColumn(width=85),
             "Company": st.column_config.TextColumn(width=190),
-            "Plan": st.column_config.TextColumn(width=255),
+            "Plan": st.column_config.TextColumn(width=235),
             "Term (months)": st.column_config.NumberColumn(width=100),
-            "Advertised rank": st.column_config.NumberColumn(width=105),
-            "Advertised price": st.column_config.NumberColumn(width=105, format="%.1f¢", help="Average price per kWh at 1,000 kWh"),
+            "Advertised rank": st.column_config.NumberColumn(width=115),
+            "Advertised price": st.column_config.NumberColumn(width=115, format="%.1f¢", help="Average price per kWh at 1,000 kWh"),
             "Cost per year": st.column_config.NumberColumn(width=95, format="dollar", help="12 months at the usage above"),
+            "Above cheapest": st.column_config.NumberColumn(width=115, format="dollar", help="Yearly cost above the cheapest plan"),
         },
     )
     if term == SHORT:
@@ -140,5 +168,6 @@ with st.container(horizontal_alignment="center"), st.container(width=MAX_WIDTH):
 - Payless Power's labels describe a fixed price product and also say "The price may change at the sole discretion of Payless Power."
 - This page does not show conditions such as required autopay, new customers only or online-only sign-up. Check the label before signing up.
 - Taxes are not included.
+- Typical usage is from the U.S. Energy Information Administration: [apartments in buildings with five or more units and one-person homes](https://www.eia.gov/consumption/residential/data/2020/c&e/pdf/ce2.1.pdf) are U.S. averages for 2020, and the [Texas average](https://www.eia.gov/electricity/sales_revenue_price/pdf/table_5A.pdf) is for 2024. Real usage changes by month, while this page uses the same amount every month.
 - Every plan uses the same delivery rates: \\${content['delivery_fixed_usd']:.2f} a month plus {content['delivery_cents_per_kwh']}¢ per kWh. Autopay credits are included.
 """)

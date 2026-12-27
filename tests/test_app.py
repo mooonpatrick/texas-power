@@ -83,7 +83,7 @@ def test_company_names_share_one_style(listed, shown):
 
 def test_page_opens_on_the_example(app):
     assert not app.exception
-    assert (app.slider[0].value, app.radio[0].value) == (300, "12 months or more")
+    assert (app.slider[0].value, app.radio[0].value) == (600, "12 months or more")
     plan = next(p for p in CONTENT["plans"] if p["plan_id"] == app.selectbox[0].value)
     assert (plan["company"], plan["product"]) == ("Budget Power", "Prime 12")
     assert "ranks 27th of 29 by yearly cost." in app.subheader[0].value.replace("\u00a0", " ")
@@ -99,6 +99,33 @@ def test_slider_changes_the_ranking(app):
     assert "ranks 1st of 29" in app.subheader[0].value.replace("\u00a0", " ")
 
 
+def test_extra_cost_follows_the_usage(app):
+    rows = rank_plans(full_year(), 600)
+    leader = next(row for row in rows if row["advertised_rank"] == 1)
+    extra = leader["annual_cost_usd"] - rows[0]["annual_cost_usd"]
+    assert any(f"\\${extra:,.0f} more a year" in m.value for m in app.markdown)
+    app.slider[0].set_value(1000).run()
+    assert any("also the cheapest plan" in m.value for m in app.markdown)
+
+
+def test_typical_home_and_slider_stay_in_step(app):
+    home = app.button_group[0]
+    assert home.value == "One person"
+    home.set_value("Texas average").run()
+    assert not app.exception
+    assert app.slider[0].value == 1100
+    app.slider[0].set_value(700).run()
+    assert app.button_group[0].value is None
+    app.slider[0].set_value(510).run()
+    assert app.button_group[0].value == "Apartment"
+
+
+@pytest.mark.parametrize("kwh", [133, 300, 510, 600, 999])
+def test_cheapest_advertised_plans_cost_the_most_below_1000_kwh(kwh):
+    rows = rank_plans(full_year(), kwh)
+    assert sorted(row["cost_rank"] for row in rows if row["advertised_rank"] <= 3) == [27, 28, 29]
+
+
 def test_short_contracts_are_ranked_apart_and_ties_are_named(app):
     app.radio[0].set_value("Under 12 months").run()
     assert not app.exception
@@ -112,7 +139,7 @@ def test_bill_drop_is_shown_in_numbers(app):
     below, at = yearly[0] / 12, yearly[1] / 12
     assert below - at > 124
     assert chart_labels(app) == [
-        "Your usage: 300 kWh", f"999 kWh: ${below:.2f}", f"1,000 kWh: ${at:.2f}\n-${below - at:.2f}"]
+        "Your usage: 600 kWh", f"999 kWh: ${below:.2f}", f"1,000 kWh: ${at:.2f}\n-${below - at:.2f}"]
 
 
 def test_every_plan_can_be_charted(app):
